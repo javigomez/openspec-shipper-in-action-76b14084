@@ -25,3 +25,15 @@ test("returns Spanish world greeting when no name and language is es", () => {
 test("returns English greeting for unknown language", () => {
   assert.equal(greeting("Ada", "fr"), "Hello, Ada!");
 });
+
+test("returns shouted English greeting when shout is true", () => {
+  assert.equal(greeting("Ada", "en", true), "HELLO, ADA!");
+});
+
+test("returns shouted Spanish greeting when shout is true", () => {
+  assert.equal(greeting("Ada", "es", true), "HOLA, ADA!");
+});
+
+test("returns non-shouted greeting when shout is false", () => {
+  assert.equal(greeting("Ada", "es", false), "Hola, Ada!");
+});
