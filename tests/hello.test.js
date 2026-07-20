@@ -13,3 +13,15 @@ test("returns a named greeting when a name is provided", () => {
 test("returns the default greeting when given a blank name", () => {
   assert.equal(greeting(""), "Hello, world!");
 });
+
+test("returns a Spanish greeting when language is es", () => {
+  assert.equal(greeting("Ada", "es"), "Hola, Ada!");
+});
+
+test("returns Spanish world greeting when no name and language is es", () => {
+  assert.equal(greeting("", "es"), "Hola, mundo!");
+});
+
+test("returns English greeting for unknown language", () => {
+  assert.equal(greeting("Ada", "fr"), "Hello, Ada!");
+});
